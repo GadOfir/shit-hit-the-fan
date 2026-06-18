@@ -487,14 +487,14 @@
     <!-- Hero -->
     <header class="hero tone-sarcastic">
       <h1><span class="neon">SHIT HIT THE FAN</span><br>Breathe. I've seen worse. Let's fix it.</h1>
-      <p class="hero-sub">Emergency triage for when everything is on fire. State capture first, evidence freeze, then diagnosis. Routes you to the right skill. Scopes the issue. Use this page as a template &mdash; create your own SOS report for each part of your project.</p>
-      <p class="hero-extra">Your job: customize these two things &mdash; routing and scoping &mdash; for your project.</p>
+      <p class="hero-sub">SOS skill router. When everything is on fire, this skill tells you which skill to use next. GUI issue? Your GUI skill. Infra down? Your Infra skill. It scopes the issue and routes you to the right tool &mdash; because panic stops when you know the next step.</p>
+      <p class="hero-extra">Your job: map each symptom category to your project's skills. The router is general. You make it yours.</p>
       <div class="terminal">
         <span class="prompt">&gt;</span> <span class="arg">"When did it last work?"</span> <span class="cmt"># start here. always.</span><br>
-        <span class="prompt">&gt;</span> <span class="arg">"Did I break it, or is the agent from China?"</span><br>
-        <span class="prompt">&nbsp;</span> <span class="arg">"...told you. Good help is hard to come by."</span> <span class="cmt"># more tokens.</span><br>
-        <span class="prompt">&gt;</span> <span class="arg">"Do you even know what's wrong?"</span> <span class="cmt"># be honest.</span><br>
-        <span class="prompt">&gt;</span> <span class="arg">"Breathe. Probe first. Panic never."</span> <span class="cmt"># rule 3.</span>
+        <span class="prompt">&gt;</span> <span class="arg">"What category of issue is this?"</span> <span class="cmt"># GUI? Infra? Workflow? Policy? Data?</span><br>
+        <span class="prompt">&gt;</span> <span class="arg">"Scope: one user? one workspace? everyone?"</span> <span class="cmt"># blast radius matters.</span><br>
+        <span class="prompt">&gt;</span> <span class="arg">"Do you even know what's wrong?"</span> <span class="cmt"># be honest. I'll help you probe.</span><br>
+        <span class="prompt">&gt;</span> <span class="arg">"Route to the right skill. Fix follows."</span> <span class="cmt"># This skill routes. Others fix.</span>
       </div>
     </header>
 
@@ -502,37 +502,37 @@
     <section id="features">
       <div class="section-label" style="color: var(--neon-purple);">Features</div>
       <h2>What SHTF gives you</h2>
-      <p class="desc">A rigid protocol for when panic is the default reaction. State before commits. Evidence before diagnosis. Probe before lever.</p>
+      <p class="desc">A triage router. It doesn't fix things &mdash; it tells you which skill to pick up next. Categorize, scope, route, probe. Then fix.</p>
       <div class="cards">
         <div class="card">
-          <div class="card-name">State capture before reading commits</div>
-          <p class="card-what">Live SHAs, pod status, queue depth, trace status. Captured before you read a single commit. The symptom is not the commit.</p>
-          <div class="card-try">kubectl get pods -n platform</div>
+          <div class="card-name">Symptom categorization</div>
+          <p class="card-what">Every issue falls into a category: GUI, Infra, Workflow, Policy, Data, Pipeline. The router maps symptoms to categories instantly.</p>
+          <div class="card-try">"Broken page" &rarr; GUI skill</div>
         </div>
         <div class="card">
-          <div class="card-name">Evidence freeze before pods cycle</div>
-          <p class="card-what">Logs rotate, pods recycle. Capture previous pod logs IMMEDIATELY. One kubectl logs --previous beats an hour of reconstruction.</p>
-          <div class="card-try">kubectl logs --previous deploy/dispatch-http</div>
+          <div class="card-name">Blast radius scoping</div>
+          <p class="card-what">Is it one user? One workspace? Everyone? Scope determines urgency and which skill to route to. A local issue vs systemic are different lanes.</p>
+          <div class="card-try">One user &rarr; scoped skill. Global &rarr; infra.</div>
         </div>
         <div class="card">
-          <div class="card-name">Failure-shape fast-index</div>
-          <p class="card-what">Route symptoms in seconds. 502=proxy, 504=cold-window, signature_invalid=HMAC drift. Table maps symptom to root cause to fix doc.</p>
-          <div class="card-try">502 &rarr; infra-deploy.md Law 6</div>
+          <div class="card-name">SOS skill map</div>
+          <p class="card-what">Every category maps to a skill you already have. GUI symptom &rarr; GUI skill. Infra symptom &rarr; Infra skill. The router is the table.</p>
+          <div class="card-try">Symptom &rarr; category &rarr; skill &rarr; fix</div>
         </div>
         <div class="card">
-          <div class="card-name">Hypothesis &rarr; probe &rarr; lever</div>
-          <p class="card-what">Never panic &rarr; lever. One probe, one datapoint, then decide. A revert needs a probe contradicting the fix, not a narrative.</p>
-          <div class="card-try">"What probe proves this lever?"</div>
+          <div class="card-name">Probe before fix</div>
+          <p class="card-what">Before you fix, you need a probe. One datapoint that tells you if you're right. The router asks the question. Your skill provides the answer.</p>
+          <div class="card-try">"What probe proves the fix?"</div>
         </div>
         <div class="card">
-          <div class="card-name">Revert-lever inventory</div>
-          <p class="card-what">Every subsystem's instant-off switch with blast radius. Worker offload, tracing toggle, killswitch, scale-to-zero. Each with a probe-first column.</p>
-          <div class="card-try">redis-cli DEL wq:pi:enabled</div>
+          <div class="card-name">Scope report</div>
+          <p class="card-what">Captures the issue context: repo, workspace, user, service, time window. The report follows the route so the next skill has full context.</p>
+          <div class="card-try">Context packet &rarr; next skill</div>
         </div>
         <div class="card">
-          <div class="card-name">SOS skills roster</div>
-          <p class="card-what">Knows which skill comes next. After triage: agent-retro (prevent next). After residue: tech-debt. After root cause: contract gap.</p>
-          <div class="card-try">SHTF &rarr; retro &rarr; debt &rarr; contract</div>
+          <div class="card-name">Post-triage routing</div>
+          <p class="card-what">After the fix, routes to the next logical skill: post-mortem, gap analysis, tech debt tracking. The chain continues until the fire is fully resolved.</p>
+          <div class="card-try">SHTF &rarr; retro &rarr; gap &rarr; debt</div>
         </div>
       </div>
     </section>
@@ -545,29 +545,29 @@
         <div class="step">
           <div class="num">1</div>
           <div>
-            <h3>State capture</h3>
-            <p>Live state FIRST. Commits come second. Capture pods, images, queue depth, baseline status. The symptom is frequently NOT the last commit.</p>
+            <h3>Categorize the symptom</h3>
+            <p>What kind of issue is this? GUI (looks wrong), Infra (can't reach), Workflow (logic error), Policy (access denied), Data (missing/corrupt), Pipeline (build failed). Each category has a skill.</p>
           </div>
         </div>
         <div class="step">
           <div class="num">2</div>
           <div>
-            <h3>Evidence freeze</h3>
-            <p>Before pods recycle. <code>kubectl logs --previous</code> for dispatch-http, web-ui, worker. Dump to /tmp/shtf-*.log. Evidence window closes in minutes.</p>
+            <h3>Scope the blast radius</h3>
+            <p>Who is affected? One user? One workspace? Everyone? <code>Scope = { category, entities, time_window, severity }</code>. The scope report travels with the issue.</p>
           </div>
         </div>
         <div class="step">
           <div class="num">3</div>
           <div>
-            <h3>Commit archaeology</h3>
-            <p>NOW you can look. <code>git log --oneline -24</code> with sarcastic commentary. Prefaced: "The symptom may predate ALL of these. Do not blame the last commit."</p>
+            <h3>Probe before fix</h3>
+            <p>Before you fix, ask: "What ONE probe tells me this fix is right?" A probe is a query, a check, a test. One datapoint. Then decide. Never fix blind.</p>
           </div>
         </div>
         <div class="step">
           <div class="num">4</div>
           <div>
-            <h3>Failure-shape &rarr; route</h3>
-            <p>Match symptom to the fast-index table. 502=readiness, 504=cold-window, signature_invalid=HMAC drift. Route to the right doc in seconds.</p>
+            <h3>Route to the right skill</h3>
+            <p>Pass the scope report + probe result to the category's skill. The skill owns the fix. This skill owns the triage. Route, don't fix &mdash; that's the rule.</p>
           </div>
         </div>
       </div>
@@ -577,14 +577,16 @@
     <section id="structure">
       <div class="section-label" style="color: var(--neon-blue);">Structure</div>
       <h2>What you get</h2>
-      <p class="desc">Just a SKILL.md &mdash; you bring the fire, the skill brings the extinguisher.</p>
+      <p class="desc">A router skill and a map of categories. You map each category to your project's skills. The rest is template.</p>
       <div class="tree">
-        <span class="g">SKILL.md</span>          <span class="c">the full triage protocol</span><br>
-        <span class="b">SOS-skills/</span><br>
-        &nbsp;&nbsp;<span class="g">agent-retro</span>     <span class="c">prevent the next fire</span><br>
-        &nbsp;&nbsp;<span class="g">tech-debt</span>       <span class="c">clean residue</span><br>
-        &nbsp;&nbsp;<span class="g">contracts</span>       <span class="c">close the gap</span><br>
-        &nbsp;&nbsp;<span class="g">agent-platform-bug</span> <span class="c">reproduce and track</span>
+        <span class="g">SKILL.md</span>             <span class="c">the triage router protocol</span><br>
+        <span class="b">SOS-categories/</span><br>
+        &nbsp;&nbsp;<span class="g">gui.md</span>          <span class="c">GUI-related issues &rarr; your GUI skill</span><br>
+        &nbsp;&nbsp;<span class="g">infra.md</span>         <span class="c">infrastructure issues &rarr; your Infra skill</span><br>
+        &nbsp;&nbsp;<span class="g">workflow.md</span>      <span class="c">logic/workflow issues &rarr; your Workflow skill</span><br>
+        &nbsp;&nbsp;<span class="g">policy.md</span>        <span class="c">policy/access issues &rarr; your Policy skill</span><br>
+        &nbsp;&nbsp;<span class="g">data.md</span>          <span class="c">data/corruption issues &rarr; your Data skill</span><br>
+        &nbsp;&nbsp;<span class="g">pipeline.md</span>      <span class="c">build/deploy issues &rarr; your Pipeline skill</span>
       </div>
     </section>
 
@@ -594,27 +596,27 @@
       <h2>A protocol you need before you need it</h2>
       <div class="point">
         <h3>The problem</h3>
-        <p>Deploy broke. Instinct: panic &rarr; blame &rarr; revert. The symptom usually pre-dates the last commit. By the time you investigate, pods have cycled and the evidence is gone.</p>
+        <p>Something broke and you don't know where to start. Your instinct: panic &rarr; blame the last change. The real cause is often elsewhere. You waste time in the wrong skill, wrong category, wrong scope.</p>
       </div>
       <div class="point">
         <h3>The fix</h3>
-        <p><span class="highlight">A rigid protocol that forces the right order:</span> capture state first, freeze evidence before it cycles, then look at commits. Hypothesis &rarr; probe &rarr; lever. Never panic &rarr; lever.</p>
+        <p><span class="highlight">A triage router that forces categorization before action.</span> What kind of issue is it? How wide is the blast radius? What probe confirms the fix? Only then &mdash; route to the right skill. Categorize &rarr; scope &rarr; probe &rarr; route. Never fix blind.</p>
       </div>
       <div class="point">
         <h3>The edge</h3>
-        <p><span class="highlight">"We" broke it, not "you."</span> Emoji train mandatory. Stress blocks diagnosis. Calm finds root cause. Funny, not mean. The skill roasts you like a friend &mdash; because someone has to tell you to breathe before touching a lever.</p>
+        <p><span class="highlight">"We" broke it, not "you."</span> Stress blocks diagnosis. The router removes the panic of "where do I start?" by giving you a clear next step. Every symptom maps to a category. Every category maps to a skill. The path is known. Follow it.</p>
       </div>
     </section>
 
     <!-- Spotlight -->
     <section id="spotlight">
       <div class="section-label" style="color: var(--neon-pink);">The Core</div>
-      <h2>Hypothesis &rarr; probe &rarr; lever</h2>
+      <h2>Category &rarr; scope &rarr; route</h2>
       <div class="spotlight">
-        <h3>Never panic &rarr; lever</h3>
-        <p>A revert decision requires <span class="highlight">ONE timing/probe datapoint</span> contradicting the fix, not a narrative. King nearly pulled IDEMPOTENCY_REDIS on a story; a 30-minute probe showed 0.355ms and cleared the lane.</p>
-        <p>Before touching ANY lever, ask: <span class="highlight">"What is the ONE probe that proves this lever is the right one?"</span> A lever pulled without a probe is pure downside.</p>
-        <p>It breaks the panic &rarr; revert cycle. One datapoint. Then decide. The probe inventory table tells you exactly what to check before each lever.</p>
+        <h3>The SOS routing algorithm</h3>
+        <p><span class="highlight">Every issue has a category.</span> GUI looks wrong? Infra can't reach? Workflow logic error? Policy access denied? Data missing or corrupt? Pipeline build failed? The category tells you which skill to pick up.</p>
+        <p><span class="highlight">Every category has a scope.</span> One user? One workspace? Everyone? The scope determines urgency, the fix strategy, and the post-fix actions. A one-user issue routes to a different skill than a global outage.</p>
+        <p><span class="highlight">Route, don't fix.</span> This skill owns the triage. It categorizes, scopes, probes, and routes. The target skill owns the fix. This separation means you never mix triage with diagnosis. Clear handoff, every time.</p>
       </div>
     </section>
 
@@ -624,20 +626,20 @@
       <h2>When to reach for this</h2>
       <div class="cases">
         <div class="case">
-          <h3>Everything is on fire</h3>
-          <p>Don't know where to start. Pods crashlooping, baseline failing, panic rising. Start here.</p>
+          <h3>You don't know where to start</h3>
+          <p>Something is wrong. You have no idea which skill to open. Start here. Categorize the symptom. The router tells you the next step.</p>
         </div>
         <div class="case">
-          <h3>"The last commit broke it"</h3>
-          <p>Symptom predates the push. The lane is innocent. State capture proves it.</p>
+          <h3>Multiple things seem broken</h3>
+          <p>Is it one root cause or many? Scope each symptom. The router isolates issues into categories. Fix them one lane at a time.</p>
         </div>
         <div class="case">
-          <h3>Pre-deploy check</h3>
-          <p>Run state capture before pushing. Know your baseline so you can tell if you broke it.</p>
+          <h3>You need to hand off</h3>
+          <p>You triaged. Now someone else needs to fix. Pass the scope report. The next skill gets full context: what, who, when, where.</p>
         </div>
         <div class="case">
-          <h3>Post-mortem evidence</h3>
-          <p>Logs already cycled? Evidence freeze step catches previous pod logs first. Jaeger traces backfill the rest.</p>
+          <h3>You keep fixing symptoms</h3>
+          <p>Same issue keeps resurfacing? The router routes to post-triage skills: retro, gap analysis, debt tracking. Break the loop.</p>
         </div>
       </div>
     </section>
@@ -650,25 +652,25 @@
         <details>
           <summary>I already reverted &mdash; what now?</summary>
           <div class="faq-body">
-            <p>Run the protocol anyway. Evidence matters more than the revert. The state capture will tell you if the revert actually fixed it, or if the symptom pre-existed.</p>
+            <p>Run the router anyway. Categorize the symptom. Scope the blast radius. The revert might have been wrong. The category might be different from what you assumed. Let the router tell you.</p>
           </div>
         </details>
         <details>
-          <summary>How do I know which lever to pull?</summary>
+          <summary>What if the symptom spans multiple categories?</summary>
           <div class="faq-body">
-            <p>Check the revert-lever inventory. Each lever has blast radius and a "Probe first?" column. The probe tells you if this lever is the right one. Never pull blind.</p>
+            <p>Triage the most impactful category first. If both GUI and Infra are broken, Infra is probably the root. Fix the dependency chain. Route each category only after the layer below it is confirmed healthy.</p>
           </div>
         </details>
         <details>
-          <summary>The symptom matches a known pattern</summary>
+          <summary>What if I don't have a skill for this category?</summary>
           <div class="faq-body">
-            <p>Check the failure-shape fast-index table. Route in seconds: 502=readiness, 504=cold-window, signature_invalid=HMAC drift. Each maps to the exact fix doc.</p>
+            <p>That's a gap &mdash; and that's fine. The router still scopes the issue. You just skip the route step and fix manually. After the fix, create the missing skill. The router tells you what you're missing.</p>
           </div>
         </details>
         <details>
-          <summary>My logs already cycled</summary>
+          <summary>The issue doesn't fit any category</summary>
           <div class="faq-body">
-            <p>Next time use <code>kubectl logs --previous</code> before looking at anything else. For now, check Jaeger traces and the pod restart count. Some evidence survives.</p>
+            <p>Add a new category. The skill map is not fixed. Your project has unique domains. Map them. The router is a template &mdash; you customize the categories to your project.</p>
           </div>
         </details>
       </div>
@@ -682,13 +684,13 @@
         <div>
           <h3>Gad</h3>
           <div class="role">Backend/Systems engineer</div>
-          <p>Built SHTF after watching too many panic-revert cycles. Every fire taught the same lesson: state first, evidence second, blame last. The skill roasts you because stress dulls judgment and a friend with sarcasm cuts through the panic.</p>
+          <p>Built SHTF after watching the same pattern: something breaks, panic starts, and nobody knows which skill to open. The router removes the question mark. Categorize, scope, route. The fix follows.</p>
           <p class="about-source">Built with agents, for agents</p>
         </div>
         <div class="about-meta">
-          fires fought: 7+<br>
-          probes fired: 12+<br>
-          reverts avoided: 3
+          categories: 6+<br>
+          skills mapped: custom<br>
+          panics avoided: yes
         </div>
       </div>
     </section>

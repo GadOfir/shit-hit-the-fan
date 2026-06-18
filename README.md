@@ -1,10 +1,12 @@
-# SHIT HIT THE FAN — Emergency Triage
+# SHIT HIT THE FAN — SOS Skill Router
 
-Emergency triage when everything is on fire. State capture first, evidence
-freeze, then diagnosis. Routes you to the right skill. Scopes the issue.
+Emergency triage router. When everything is on fire, this skill tells you
+which skill to use next. Categorize the symptom, scope the blast radius,
+route to the right fix.
 
-Customize the routing and scoping for your project — then keep this page
-open for when the next fire hits.
+GUI issue? Your GUI skill. Infra down? Your Infra skill. Workflow logic
+error? Your Workflow skill. The router is general. You map the categories
+to your project.
 
 ## Quick start
 
@@ -12,25 +14,31 @@ open for when the next fire hits.
 git clone https://github.com/GadOfir/shit-hit-the-fan.git
 ```
 
-Drop `SKILL.md` into your `.claude/skills/` directory. When things break:
-1. Deep breath
-2. Run the protocol
-3. Probe first, lever second
+Drop `SKILL.md` into your `.claude/skills/` directory. Map each symptom
+category to your project's skills. When things break:
+1. What category is this?
+2. What's the scope?
+3. Route to the right skill.
 
 ## What you get
 
 | File | Purpose |
 |---|---|
 | `index.html` | GitHub Pages landing page |
-| `SKILL.md` | The triage protocol — state capture, evidence freeze, probe-before-lever |
+| `SKILL.md` | The triage router protocol |
 
 ## The protocol
 
-1. **State capture** — live state BEFORE reading commits
-2. **Evidence freeze** — previous pod logs before they cycle
-3. **Commit archaeology** — NOW you can look
-4. **Failure-shape &rarr; route** — match symptom to root cause in seconds
-5. **Hypothesis &rarr; probe &rarr; lever** — never panic &rarr; lever
+1. **Categorize** — GUI, Infra, Workflow, Policy, Data, Pipeline
+2. **Scope** — one user, one workspace, everyone
+3. **Probe** — one datapoint confirming the fix direction
+4. **Route** — pass scope report to the category's skill
+
+## Customize
+
+This is a template. Your project has unique domains. Edit the symptom
+categories to match your skills. The router is the skeleton — you add
+the muscles.
 
 ## License
 
