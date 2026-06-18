@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SHIT HIT THE FAN — Emergency triage when everything is on fire. State capture, evidence freeze, probe-before-lever protocol.">
+  <meta name="color-scheme" content="light dark">
+  <title>SHIT HIT THE FAN — Emergency Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0e1a;
+      --surface: rgba(15, 22, 40, 0.85);
+      --surface-solid: #0f1628;
+      --text: #e8ecf4;
+      --text-mid: #9aa3b8;
+      --text-dim: #5a6478;
+      --border: #1e2a42;
+      --grid-line: rgba(56, 120, 240, 0.06);
+      --grid-line-strong: rgba(56, 120, 240, 0.12);
+
+      --neon-blue: #5b9ef5;
+      --neon-purple: #a78bfa;
+      --neon-green: #34d399;
+      --neon-amber: #f5b942;
+      --neon-pink: #f472b6;
+      --neon-cyan: #22d3ee;
+
+      --neon-blue-soft: rgba(91, 158, 245, 0.1);
+      --neon-purple-soft: rgba(167, 139, 250, 0.1);
+      --neon-green-soft: rgba(52, 211, 153, 0.1);
+      --neon-amber-soft: rgba(245, 185, 66, 0.1);
+      --neon-pink-soft: rgba(244, 114, 182, 0.1);
+      --neon-cyan-soft: rgba(34, 211, 238, 0.1);
+
+      --radius: 14px;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f0e8;
+        --surface: rgba(255, 255, 255, 0.85);
+        --surface-solid: #ffffff;
+        --text: #1a1a1a;
+        --text-mid: #5c5c5c;
+        --text-dim: #8c8c8c;
+        --border: #e0d8cc;
+        --grid-line: rgba(180, 160, 130, 0.08);
+        --grid-line-strong: rgba(180, 160, 130, 0.15);
+        --neon-blue: #2563eb;
+        --neon-purple: #7c3aed;
+        --neon-green: #059669;
+        --neon-amber: #d97706;
+        --neon-pink: #db2777;
+        --neon-cyan: #0891b2;
+        --neon-blue-soft: rgba(37, 99, 235, 0.08);
+        --neon-purple-soft: rgba(124, 58, 237, 0.08);
+        --neon-green-soft: rgba(5, 150, 105, 0.08);
+        --neon-amber-soft: rgba(217, 119, 6, 0.08);
+        --neon-pink-soft: rgba(219, 39, 119, 0.08);
+        --neon-cyan-soft: rgba(8, 145, 178, 0.08);
+      }
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f0e8; --surface: rgba(255,255,255,0.85); --surface-solid: #fff;
+      --text: #1a1a1a; --text-mid: #5c5c5c; --text-dim: #8c8c8c; --border: #e0d8cc;
+      --grid-line: rgba(180,160,130,0.08); --grid-line-strong: rgba(180,160,130,0.15);
+      --neon-blue: #2563eb; --neon-purple: #7c3aed; --neon-green: #059669;
+      --neon-amber: #d97706; --neon-pink: #db2777; --neon-cyan: #0891b2;
+      --neon-blue-soft: rgba(37,99,235,0.08); --neon-purple-soft: rgba(124,58,237,0.08);
+      --neon-green-soft: rgba(5,150,105,0.08); --neon-amber-soft: rgba(217,119,6,0.08);
+      --neon-pink-soft: rgba(219,39,119,0.08); --neon-cyan-soft: rgba(8,145,178,0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0e1a; --surface: rgba(15,22,40,0.85); --surface-solid: #0f1628;
+      --text: #e8ecf4; --text-mid: #9aa3b8; --text-dim: #5a6478; --border: #1e2a42;
+      --grid-line: rgba(56,120,240,0.06); --grid-line-strong: rgba(56,120,240,0.12);
+      --neon-blue: #5b9ef5; --neon-purple: #a78bfa; --neon-green: #34d399;
+      --neon-amber: #f5b942; --neon-pink: #f472b6; --neon-cyan: #22d3ee;
+      --neon-blue-soft: rgba(91,158,245,0.1); --neon-purple-soft: rgba(167,139,250,0.1);
+      --neon-green-soft: rgba(52,211,153,0.1); --neon-amber-soft: rgba(245,185,66,0.1);
+      --neon-pink-soft: rgba(244,114,182,0.1); --neon-cyan-soft: rgba(34,211,238,0.1);
+    }
+
+    html { scroll-padding-top: 3.5rem; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+      background-position: center center;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+
+    .topnav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: center; align-items: center; gap: 0.4rem;
+      padding: 0.8rem 1rem; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+
+    .topnav a, .topnav button {
+      font-family: var(--mono); font-size: 0.88rem; font-weight: 600;
+      color: var(--text-mid); text-decoration: none; background: none;
+      border: 1px solid transparent; border-radius: 8px; padding: 0.45rem 1rem;
+      cursor: pointer; transition: color 0.15s, border-color 0.15s;
+    }
+
+    .topnav a:hover, .topnav button:hover { color: var(--text); border-color: var(--border); }
+    .topnav .sep { color: var(--border); font-size: 0.8rem; user-select: none; }
+
+    .hero {
+      padding: clamp(5rem, 12vh, 8rem) 0 2rem;
+      text-align: center;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .hero h1 {
+      font-family: var(--sans);
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .neon { color: var(--neon-pink); text-shadow: 0 0 40px rgba(244,114,182,0.3); }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      color: var(--text-mid);
+      max-width: 520px;
+      margin: 0 auto 1.8rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hero-extra {
+      font-size: 1rem;
+      color: var(--neon-pink);
+      margin-top: 0.5rem;
+    }
+
+    .terminal {
+      display: inline-block;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      text-align: left;
+      line-height: 2.2;
+      backdrop-filter: blur(12px);
+    }
+
+    .terminal .prompt { color: var(--neon-green); font-weight: 600; }
+    .terminal .cmd { color: var(--text); }
+    .terminal .arg { color: var(--neon-cyan); }
+    .terminal .cmt { color: var(--text-dim); }
+
+    section { padding: 2.5rem 0; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    section h2 {
+      font-family: var(--sans);
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    section > .desc {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      border-top: 3px solid transparent;
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: fadeUp 0.5s ease-out both;
+      backdrop-filter: blur(12px);
+    }
+
+    .card:hover { transform: translateY(-3px); }
+
+    .card .card-name {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .card .card-what {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    .card .card-try {
+      margin-top: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .card:nth-child(6n+1) { border-top-color: var(--neon-blue); }
+    .card:nth-child(6n+2) { border-top-color: var(--neon-green); }
+    .card:nth-child(6n+3) { border-top-color: var(--neon-amber); }
+    .card:nth-child(6n+4) { border-top-color: var(--neon-pink); }
+    .card:nth-child(6n+5) { border-top-color: var(--neon-cyan); }
+    .card:nth-child(6n+6) { border-top-color: var(--neon-purple); }
+    .card:nth-child(6n+1) .card-name { color: var(--neon-blue); }
+    .card:nth-child(6n+2) .card-name { color: var(--neon-green); }
+    .card:nth-child(6n+3) .card-name { color: var(--neon-amber); }
+    .card:nth-child(6n+4) .card-name { color: var(--neon-pink); }
+    .card:nth-child(6n+5) .card-name { color: var(--neon-cyan); }
+    .card:nth-child(6n+6) .card-name { color: var(--neon-purple); }
+    .card:nth-child(6n+1):hover { box-shadow: 0 8px 32px rgba(91,158,245,0.15); }
+    .card:nth-child(6n+2):hover { box-shadow: 0 8px 32px rgba(52,211,153,0.15); }
+    .card:nth-child(6n+3):hover { box-shadow: 0 8px 32px rgba(245,185,66,0.15); }
+    .card:nth-child(6n+4):hover { box-shadow: 0 8px 32px rgba(244,114,182,0.15); }
+    .card:nth-child(6n+5):hover { box-shadow: 0 8px 32px rgba(34,211,238,0.15); }
+    .card:nth-child(6n+6):hover { box-shadow: 0 8px 32px rgba(167,139,250,0.15); }
+
+    .steps { display: grid; gap: 2rem; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 1.2rem;
+      align-items: start;
+      animation: fadeUp 0.4s ease-out both;
+    }
+
+    .step:nth-child(1) .num { background: var(--neon-green-soft); color: var(--neon-green); border: 1px solid rgba(52,211,153,0.2); }
+    .step:nth-child(2) .num { background: var(--neon-blue-soft); color: var(--neon-blue); border: 1px solid rgba(91,158,245,0.2); }
+    .step:nth-child(3) .num { background: var(--neon-purple-soft); color: var(--neon-purple); border: 1px solid rgba(167,139,250,0.2); }
+    .step:nth-child(4) .num { background: var(--neon-amber-soft); color: var(--neon-amber); border: 1px solid rgba(245,185,66,0.2); }
+    .step:nth-child(2) { animation-delay: 0.08s; }
+    .step:nth-child(3) { animation-delay: 0.16s; }
+    .step:nth-child(4) { animation-delay: 0.24s; }
+
+    .num {
+      width: 3.2rem; height: 3.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
+      border-radius: 10px;
+    }
+
+    .step h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .step p { font-size: 1rem; color: var(--text-mid); line-height: 1.6; }
+    .step code {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 0.15rem 0.45rem; border-radius: 6px; font-size: 0.88rem;
+      font-family: var(--mono); font-weight: 500;
+    }
+
+    .tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      line-height: 2.3;
+      overflow-x: auto;
+      backdrop-filter: blur(12px);
+    }
+    .tree .f { font-weight: 700; }
+    .tree .c { color: var(--text-dim); font-weight: 400; }
+    .tree .b  { color: var(--neon-blue); }
+    .tree .g  { color: var(--neon-green); }
+    .tree .a  { color: var(--neon-amber); }
+    .tree .p  { color: var(--neon-pink); }
+    .tree .cy { color: var(--neon-cyan); }
+    .tree .pr { color: var(--neon-purple); }
+
+    .point {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      backdrop-filter: blur(12px);
+      margin-bottom: 2.5rem;
+    }
+
+    .point h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .point p { font-size: 1.05rem; color: var(--text-mid); line-height: 1.7; }
+    .point p + p { margin-top: 0.8rem; }
+    .point .highlight { color: var(--text); font-weight: 600; }
+
+    .spotlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--neon-amber);
+    }
+
+    .spotlight h3 {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--neon-amber);
+      margin-bottom: 0.8rem;
+    }
+
+    .spotlight p {
+      font-size: 1.02rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    .spotlight p + p { margin-top: 0.8rem; }
+    .spotlight .highlight { color: var(--text); font-weight: 600; }
+    .spotlight code {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 0.1rem 0.4rem; border-radius: 5px; font-size: 0.88rem;
+      font-family: var(--mono); font-weight: 500;
+    }
+
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .case {
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border-left: 3px solid transparent;
+      backdrop-filter: blur(8px);
+    }
+
+    .case:nth-child(6n+1) { background: var(--neon-blue-soft); border-left-color: var(--neon-blue); }
+    .case:nth-child(6n+2) { background: var(--neon-green-soft); border-left-color: var(--neon-green); }
+    .case:nth-child(6n+3) { background: var(--neon-amber-soft); border-left-color: var(--neon-amber); }
+    .case:nth-child(6n+4) { background: var(--neon-pink-soft); border-left-color: var(--neon-pink); }
+    .case:nth-child(6n+5) { background: var(--neon-purple-soft); border-left-color: var(--neon-purple); }
+    .case:nth-child(6n+6) { background: var(--neon-cyan-soft); border-left-color: var(--neon-cyan); }
+
+    .case h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .case p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; }
+    .case code {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 0.1rem 0.4rem; border-radius: 5px; font-size: 0.82rem;
+      font-family: var(--mono); font-weight: 500;
+    }
+
+    .faq { display: grid; gap: 0.6rem; }
+
+    .faq details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); backdrop-filter: blur(12px); overflow: hidden;
+    }
+
+    .faq summary {
+      padding: 1.2rem 1.8rem; cursor: pointer; font-weight: 600;
+      font-size: 1rem; list-style: none;
+      display: flex; align-items: center; gap: 0.8rem; user-select: none;
+    }
+
+    .faq summary::-webkit-details-marker { display: none; }
+
+    .faq summary::before {
+      content: "+"; font-family: var(--mono); font-size: 1.2rem;
+      font-weight: 700; color: var(--neon-pink); width: 1.5rem;
+      flex-shrink: 0; transition: transform 0.2s;
+    }
+
+    .faq details[open] summary::before { content: "\2212"; }
+
+    .faq .faq-body {
+      padding: 0 1.8rem 1.4rem 3.8rem;
+      color: var(--text-mid); font-size: 0.95rem; line-height: 1.7;
+    }
+
+    .faq .faq-body code {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 0.1rem 0.4rem; border-radius: 5px; font-size: 0.84rem;
+      font-family: var(--mono); font-weight: 500;
+    }
+
+    .faq .faq-body p + p { margin-top: 0.6rem; }
+
+    .about-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2.5rem;
+      backdrop-filter: blur(12px); border-top: 3px solid var(--neon-purple);
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start;
+    }
+
+    @media (max-width: 640px) { .about-card { grid-template-columns: 1fr; } }
+
+    .about-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .about-card .role {
+      font-family: var(--mono); font-size: 0.9rem; color: var(--neon-pink);
+      font-weight: 600; margin-bottom: 0.8rem;
+    }
+    .about-card p { font-size: 1rem; color: var(--text-mid); line-height: 1.7; }
+
+    .about-meta {
+      font-family: var(--mono); font-size: 0.82rem;
+      color: var(--text-dim); line-height: 2; text-align: right; white-space: nowrap;
+    }
+
+    .about-source {
+      margin-top: 1rem; font-family: var(--mono); font-size: 0.78rem;
+      color: var(--text-dim); font-style: italic;
+    }
+
+    footer {
+      padding: 3.5rem 0; text-align: center; color: var(--text-dim);
+      font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem;
+    }
+
+    footer a { color: var(--neon-pink); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="#">Home</a>
+    <span class="sep">/</span>
+    <a href="#features">Features</a>
+    <span class="sep">/</span>
+    <a href="#how">How</a>
+    <span class="sep">/</span>
+    <a href="#why">Why</a>
+    <span class="sep">/</span>
+    <a href="#spotlight">Core</a>
+    <span class="sep">/</span>
+    <a href="#faq">FAQ</a>
+    <span class="sep">/</span>
+    <a href="#about">About</a>
+    <span class="sep">/</span>
+    <a href="https://github.com/GadOfir/shit-hit-the-fan" target="_blank">GitHub</a>
+    <button onclick="toggleTheme()"><span class="theme-icon">&#9789;</span> Theme</button>
+  </nav>
+
+  <div class="wrap">
+
+    <!-- Hero -->
+    <header class="hero tone-sarcastic">
+      <h1><span class="neon">SHIT HIT THE FAN</span><br>Breathe. I've seen worse. Let's fix it.</h1>
+      <p class="hero-sub">Emergency triage for when everything is on fire. State capture first, evidence freeze, then diagnosis. Routes you to the right skill. Scopes the issue. Use this page as a template &mdash; create your own SOS report for each part of your project.</p>
+      <p class="hero-extra">Your job: customize these two things &mdash; routing and scoping &mdash; for your project.</p>
+      <div class="terminal">
+        <span class="prompt">&gt;</span> <span class="arg">"When did it last work?"</span> <span class="cmt"># start here. always.</span><br>
+        <span class="prompt">&gt;</span> <span class="arg">"Did I break it, or is the agent from China?"</span><br>
+        <span class="prompt">&nbsp;</span> <span class="arg">"...told you. Good help is hard to come by."</span> <span class="cmt"># more tokens.</span><br>
+        <span class="prompt">&gt;</span> <span class="arg">"Do you even know what's wrong?"</span> <span class="cmt"># be honest.</span><br>
+        <span class="prompt">&gt;</span> <span class="arg">"Breathe. Probe first. Panic never."</span> <span class="cmt"># rule 3.</span>
+      </div>
+    </header>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-label" style="color: var(--neon-purple);">Features</div>
+      <h2>What SHTF gives you</h2>
+      <p class="desc">A rigid protocol for when panic is the default reaction. State before commits. Evidence before diagnosis. Probe before lever.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-name">State capture before reading commits</div>
+          <p class="card-what">Live SHAs, pod status, queue depth, trace status. Captured before you read a single commit. The symptom is not the commit.</p>
+          <div class="card-try">kubectl get pods -n platform</div>
+        </div>
+        <div class="card">
+          <div class="card-name">Evidence freeze before pods cycle</div>
+          <p class="card-what">Logs rotate, pods recycle. Capture previous pod logs IMMEDIATELY. One kubectl logs --previous beats an hour of reconstruction.</p>
+          <div class="card-try">kubectl logs --previous deploy/dispatch-http</div>
+        </div>
+        <div class="card">
+          <div class="card-name">Failure-shape fast-index</div>
+          <p class="card-what">Route symptoms in seconds. 502=proxy, 504=cold-window, signature_invalid=HMAC drift. Table maps symptom to root cause to fix doc.</p>
+          <div class="card-try">502 &rarr; infra-deploy.md Law 6</div>
+        </div>
+        <div class="card">
+          <div class="card-name">Hypothesis &rarr; probe &rarr; lever</div>
+          <p class="card-what">Never panic &rarr; lever. One probe, one datapoint, then decide. A revert needs a probe contradicting the fix, not a narrative.</p>
+          <div class="card-try">"What probe proves this lever?"</div>
+        </div>
+        <div class="card">
+          <div class="card-name">Revert-lever inventory</div>
+          <p class="card-what">Every subsystem's instant-off switch with blast radius. Worker offload, tracing toggle, killswitch, scale-to-zero. Each with a probe-first column.</p>
+          <div class="card-try">redis-cli DEL wq:pi:enabled</div>
+        </div>
+        <div class="card">
+          <div class="card-name">SOS skills roster</div>
+          <p class="card-what">Knows which skill comes next. After triage: agent-retro (prevent next). After residue: tech-debt. After root cause: contract gap.</p>
+          <div class="card-try">SHTF &rarr; retro &rarr; debt &rarr; contract</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="section-label" style="color: var(--neon-green);">Protocol</div>
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>State capture</h3>
+            <p>Live state FIRST. Commits come second. Capture pods, images, queue depth, baseline status. The symptom is frequently NOT the last commit.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Evidence freeze</h3>
+            <p>Before pods recycle. <code>kubectl logs --previous</code> for dispatch-http, web-ui, worker. Dump to /tmp/shtf-*.log. Evidence window closes in minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>Commit archaeology</h3>
+            <p>NOW you can look. <code>git log --oneline -24</code> with sarcastic commentary. Prefaced: "The symptom may predate ALL of these. Do not blame the last commit."</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>Failure-shape &rarr; route</h3>
+            <p>Match symptom to the fast-index table. 502=readiness, 504=cold-window, signature_invalid=HMAC drift. Route to the right doc in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structure -->
+    <section id="structure">
+      <div class="section-label" style="color: var(--neon-blue);">Structure</div>
+      <h2>What you get</h2>
+      <p class="desc">Just a SKILL.md &mdash; you bring the fire, the skill brings the extinguisher.</p>
+      <div class="tree">
+        <span class="g">SKILL.md</span>          <span class="c">the full triage protocol</span><br>
+        <span class="b">SOS-skills/</span><br>
+        &nbsp;&nbsp;<span class="g">agent-retro</span>     <span class="c">prevent the next fire</span><br>
+        &nbsp;&nbsp;<span class="g">tech-debt</span>       <span class="c">clean residue</span><br>
+        &nbsp;&nbsp;<span class="g">contracts</span>       <span class="c">close the gap</span><br>
+        &nbsp;&nbsp;<span class="g">agent-platform-bug</span> <span class="c">reproduce and track</span>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section id="why">
+      <div class="section-label" style="color: var(--neon-amber);">Why</div>
+      <h2>A protocol you need before you need it</h2>
+      <div class="point">
+        <h3>The problem</h3>
+        <p>Deploy broke. Instinct: panic &rarr; blame &rarr; revert. The symptom usually pre-dates the last commit. By the time you investigate, pods have cycled and the evidence is gone.</p>
+      </div>
+      <div class="point">
+        <h3>The fix</h3>
+        <p><span class="highlight">A rigid protocol that forces the right order:</span> capture state first, freeze evidence before it cycles, then look at commits. Hypothesis &rarr; probe &rarr; lever. Never panic &rarr; lever.</p>
+      </div>
+      <div class="point">
+        <h3>The edge</h3>
+        <p><span class="highlight">"We" broke it, not "you."</span> Emoji train mandatory. Stress blocks diagnosis. Calm finds root cause. Funny, not mean. The skill roasts you like a friend &mdash; because someone has to tell you to breathe before touching a lever.</p>
+      </div>
+    </section>
+
+    <!-- Spotlight -->
+    <section id="spotlight">
+      <div class="section-label" style="color: var(--neon-pink);">The Core</div>
+      <h2>Hypothesis &rarr; probe &rarr; lever</h2>
+      <div class="spotlight">
+        <h3>Never panic &rarr; lever</h3>
+        <p>A revert decision requires <span class="highlight">ONE timing/probe datapoint</span> contradicting the fix, not a narrative. King nearly pulled IDEMPOTENCY_REDIS on a story; a 30-minute probe showed 0.355ms and cleared the lane.</p>
+        <p>Before touching ANY lever, ask: <span class="highlight">"What is the ONE probe that proves this lever is the right one?"</span> A lever pulled without a probe is pure downside.</p>
+        <p>It breaks the panic &rarr; revert cycle. One datapoint. Then decide. The probe inventory table tells you exactly what to check before each lever.</p>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section id="cases">
+      <div class="section-label" style="color: var(--neon-cyan);">Use cases</div>
+      <h2>When to reach for this</h2>
+      <div class="cases">
+        <div class="case">
+          <h3>Everything is on fire</h3>
+          <p>Don't know where to start. Pods crashlooping, baseline failing, panic rising. Start here.</p>
+        </div>
+        <div class="case">
+          <h3>"The last commit broke it"</h3>
+          <p>Symptom predates the push. The lane is innocent. State capture proves it.</p>
+        </div>
+        <div class="case">
+          <h3>Pre-deploy check</h3>
+          <p>Run state capture before pushing. Know your baseline so you can tell if you broke it.</p>
+        </div>
+        <div class="case">
+          <h3>Post-mortem evidence</h3>
+          <p>Logs already cycled? Evidence freeze step catches previous pod logs first. Jaeger traces backfill the rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-label" style="color: var(--neon-green);">FAQ</div>
+      <h2>Questions you'll ask mid-fire</h2>
+      <div class="faq">
+        <details>
+          <summary>I already reverted &mdash; what now?</summary>
+          <div class="faq-body">
+            <p>Run the protocol anyway. Evidence matters more than the revert. The state capture will tell you if the revert actually fixed it, or if the symptom pre-existed.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I know which lever to pull?</summary>
+          <div class="faq-body">
+            <p>Check the revert-lever inventory. Each lever has blast radius and a "Probe first?" column. The probe tells you if this lever is the right one. Never pull blind.</p>
+          </div>
+        </details>
+        <details>
+          <summary>The symptom matches a known pattern</summary>
+          <div class="faq-body">
+            <p>Check the failure-shape fast-index table. Route in seconds: 502=readiness, 504=cold-window, signature_invalid=HMAC drift. Each maps to the exact fix doc.</p>
+          </div>
+        </details>
+        <details>
+          <summary>My logs already cycled</summary>
+          <div class="faq-body">
+            <p>Next time use <code>kubectl logs --previous</code> before looking at anything else. For now, check Jaeger traces and the pod restart count. Some evidence survives.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-label" style="color: var(--neon-purple);">About</div>
+      <h2>Who built this</h2>
+      <div class="about-card">
+        <div>
+          <h3>Gad</h3>
+          <div class="role">Backend/Systems engineer</div>
+          <p>Built SHTF after watching too many panic-revert cycles. Every fire taught the same lesson: state first, evidence second, blame last. The skill roasts you because stress dulls judgment and a friend with sarcasm cuts through the panic.</p>
+          <p class="about-source">Built with agents, for agents</p>
+        </div>
+        <div class="about-meta">
+          fires fought: 7+<br>
+          probes fired: 12+<br>
+          reverts avoided: 3
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <a href="https://github.com/GadOfir/shit-hit-the-fan">GitHub</a> &middot;
+      MIT &middot;
+      Built with agents, for agents
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : (current === 'dark' ? 'light' :
+        (window.matchMedia('(prefers-color-scheme: light)').matches ? 'dark' : 'light'));
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('shtf-theme', next);
+      updateIcon(next);
+    }
+
+    function updateIcon(theme) {
+      const icon = document.querySelector('.theme-icon');
+      if (icon) icon.innerHTML = theme === 'light' ? '&#9789;' : '&#9788;';
+    }
+
+    (function() {
+      const saved = localStorage.getItem('shtf-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+        updateIcon(saved);
+      } else if (prefersDark) {
+        updateIcon('dark');
+      } else {
+        updateIcon('light');
+      }
+    })();
+  </script>
+
+</body>
+</html>
