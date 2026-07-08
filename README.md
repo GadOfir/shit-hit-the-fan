@@ -40,6 +40,19 @@ This is a template. Your project has unique domains. Edit the symptom
 categories to match your skills. The router is the skeleton — you add
 the muscles.
 
+## Part of the Kingdom of God
+
+One of the skills in the [Kingdom of God](https://gadofir.github.io/kingdom-of-god/) — a persona-matrix skill router (God → King → Workers). Shit Hit The Fan is the triage stage — categorize the symptom, scope the blast radius, route to the right fix.
+
+| Skill | Stage | Link |
+|---|---|---|
+| Kingdom of God | Router | https://gadofir.github.io/kingdom-of-god/ |
+| GodsPlan | Planning | https://gadofir.github.io/godsplan/ |
+| CONTRACTX | Contracts | https://gadofir.github.io/contractx-starter/ |
+| Shit Hit The Fan | Triage | https://gadofir.github.io/shit-hit-the-fan/ |
+| Agent Retro | Learning | https://gadofir.github.io/agent-retro/ |
+| LOS | Memory (optional) | https://gadofir.github.io/LOS-starter/ |
+
 ## License
 
 MIT
