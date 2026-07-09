@@ -20,6 +20,10 @@ category to your project's skills. When things break:
 2. What's the scope?
 3. Route to the right skill.
 
+**User-invoked only.** The skill ships with `disable-model-invocation: true` — you
+trigger it deliberately. Once you trust the routing on real incidents, flip that flag
+to let it fire automatically. Automate after the system is tested, not before.
+
 ## What you get
 
 | File | Purpose |
@@ -51,7 +55,11 @@ One of the skills in the [Kingdom of God](https://gadofir.github.io/kingdom-of-g
 | CONTRACTX | Contracts | https://gadofir.github.io/contractx-starter/ |
 | Shit Hit The Fan | Triage | https://gadofir.github.io/shit-hit-the-fan/ |
 | Agent Retro | Learning | https://gadofir.github.io/agent-retro/ |
+| TechDebt | Drift | https://gadofir.github.io/techdebt/ |
 | LOS | Memory (optional) | https://gadofir.github.io/LOS-starter/ |
+
+Advisory wiring only — Shit Hit The Fan routes to whichever of these you have installed,
+and works standalone when you have none of them.
 
 ## License
 
